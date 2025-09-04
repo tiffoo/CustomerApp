@@ -1,0 +1,9 @@
+{
+  "name": "tiffoo",
+  "displayName": "tiffoo",
+  "extra": {
+    "eas": {
+      "projectId": "119b869c-81b6-435c-ac31-05a120bfa6d0"
+    }
+  }
+}

@@ -1,0 +1,98 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+apply plugin: 'com.google.gms.google-services'
+apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"
+
+/**
+ * This is the configuration block to customize your React Native Android app.
+ * By default you don't need to apply any configuration, just uncomment the lines you need.
+ */
+react {
+    /* Folders */
+    // root = file("../../") // The root of your project, i.e. where "package.json" lives. Default is '../..'
+    // reactNativeDir = file("../../node_modules/react-native") // The folder where the react-native NPM package is. Default is ../../node_modules/react-native
+    // codegenDir = file("../../node_modules/@react-native/codegen") // The folder where the react-native Codegen package is. Default is ../../node_modules/@react-native/codegen
+    // cliFile = file("../../node_modules/react-native/cli.js") // The cli.js file which is the React Native CLI entrypoint. Default is ../../node_modules/react-native/cli.js
+
+    /* Variants */
+    // debuggableVariants = ["liteDebug", "prodDebug"] // The list of variants to that are debuggable.
+
+    /* Bundling */
+    // nodeExecutableAndArgs = ["node"] // A list containing the node command and its flags. Default is just 'node'.
+    // bundleCommand = "ram-bundle" // The command to run when bundling. By default is 'bundle'
+    // bundleConfig = file(../rn-cli.config.js) // The path to the CLI configuration file. Default is empty.
+    // bundleAssetName = "MyApplication.android.bundle" // The name of the generated asset file containing your JS bundle
+    // entryFile = file("../js/MyApplication.android.js") // The entry file for bundle generation. Default is 'index.android.js' or 'index.js'
+    // extraPackagerArgs = [] // A list of extra flags to pass to the 'bundle' commands.
+
+    /* Hermes Commands */
+    // hermesCommand = "$rootDir/my-custom-hermesc/bin/hermesc" // The hermes compiler command to run. By default it is 'hermesc'
+    // hermesFlags = ["-O", "-output-source-map"] // The list of flags to pass to the Hermes compiler. By default is "-O", "-output-source-map"
+
+    /* Autolinking */
+    autolinkLibrariesWithApp()
+}
+
+/**
+ * Set this to true to Run Proguard on Release builds to minify the Java bytecode.
+ */
+def enableProguardInReleaseBuilds = false
+
+/**
+ * The preferred build flavor of JavaScriptCore (JSC)
+ */
+def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
+
+android {
+    ndkVersion rootProject.ext.ndkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    compileSdkVersion rootProject.ext.compileSdkVersion // Use this line to get the compileSdkVersion from rootProject
+    // compileSdk 33 // Remove this line
+
+    namespace "com.tiffoo"
+    defaultConfig {
+        applicationId "com.tiffoo"
+        minSdkVersion rootProject.ext.minSdkVersion // Use this line to get the minSdkVersion from rootProject
+        targetSdkVersion rootProject.ext.targetSdkVersion // Use this line to get the targetSdkVersion from rootProject
+        versionCode 1
+        versionName "1.0"
+    }
+    signingConfigs {
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            signingConfig signingConfigs.debug
+            minifyEnabled enableProguardInReleaseBuilds
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+        }
+    }
+}
+
+dependencies {
+    implementation("com.facebook.react:react-android")
+    implementation platform('com.google.firebase:firebase-bom:33.16.0')
+    implementation 'com.google.firebase:firebase-auth'
+
+    if (hermesEnabled.toBoolean()) {
+        implementation("com.facebook.react:hermes-android")
+    } else {
+        implementation jscFlavor
+    }
+}
+
+afterEvaluate {
+    def copyIconsTask = tasks.findByName("copyReactNativeVectorIconFonts")
+    if (copyIconsTask) {
+        tasks.findByName("generateDebugLintReportModel")?.dependsOn(copyIconsTask)
+    }
+}

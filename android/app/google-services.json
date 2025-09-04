@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "372025065671",
+    "project_id": "tiffoo-9130b",
+    "storage_bucket": "tiffoo-9130b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:372025065671:android:a2a464f800c85fa00d3ee2",
+        "android_client_info": {
+          "package_name": "com.tiffoo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "372025065671-33c8e861t5gukdd448pfk6egaa8668in.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.tiffoo",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "372025065671-gnpgg8q7lfcnmmemrehbivgjih6a47f2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwDcBIfXceeMicb4y9Ccrm3lU0cWalqqM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "372025065671-f3lta1hf0oko04sc63u3509ljpvqfo4o.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
